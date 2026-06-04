@@ -1,5 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Callback</title><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body><p>OK</p></body>
+<head><meta charset="utf-8"><title>Callback</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:monospace;padding:2em;max-width:600px;margin:0 auto;background:#111;color:#eee}
+.code{background:#222;padding:1em;word-break:break-all;user-select:all;border:1px solid #444;border-radius:4px;margin:1em 0}
+.step{color:#888;margin-top:2em}</style></head>
+<body>
+<h1>Authorization Complete</h1>
+<p>Copy the code below and paste it into your terminal:</p>
+<div class="code" id="code">No code found in URL.</div>
+<p class="step">Then run: <code>python -m dnb_ingest.fetch_and_append --code &lt;paste-the-code&gt;</code></p>
+<script>
+const params = new URLSearchParams(window.location.search);
+const code = params.get('code');
+if (code) { document.getElementById('code').textContent = code; }
+</script>
+</body>
 </html>
